@@ -60,9 +60,10 @@ MindFlow is a modern note-taking application designed to help you organize chaot
 3. **Set up environment variables**
    Create a `.env` file in the root directory:
    ```env
-   VITE_API_ENDPOINT=https://enter.pollinations.ai/api/generate/v1/chat/completions
-   VITE_API_KEY=your_api_key_here
+   VITE_API_KEY=pk_your_publishable_key
    ```
+
+   Because this is a browser app, use a publishable `pk_` key. Never put a secret `sk_` key in a `VITE_` variable; Vite includes these values in the browser bundle.
 
 4. **Start the development server**
    ```bash
@@ -164,9 +165,10 @@ mindflow/
 ### API Configuration
 MindFlow uses the Pollinations API for AI features. To set it up:
 
-1. Get an API key from [Pollinations](https://enter.pollinations.ai)
+1. Create a publishable `pk_` key at [Pollinations](https://enter.pollinations.ai)
 2. Add it to your `.env` file as `VITE_API_KEY`
-3. Optionally customize the API endpoint with `VITE_API_ENDPOINT`
+
+MindFlow sends OpenAI-compatible chat requests to `https://gen.pollinations.ai/v1/chat/completions` using the `gemini` model.
 
 ### Customization
 - **Theme Colors**: Modify Tailwind CSS variables in your CSS files

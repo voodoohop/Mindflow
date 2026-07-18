@@ -1,13 +1,21 @@
 
 import { Note, AIResponse } from '../types';
 
-const API_ENDPOINT = process.env.VITE_API_ENDPOINT;
-const API_KEY = process.env.VITE_API_KEY;
+const API_ENDPOINT = 'https://gen.pollinations.ai/v1/chat/completions';
+const API_KEY = import.meta.env.VITE_API_KEY;
 
 // Helper for making API calls
 async function callAI(messages: any[], temperature: number = 0.7, jsonMode: boolean = false): Promise<string> {
   if (!navigator.onLine) {
     throw new Error("You are currently offline. Please check your internet connection to use AI features.");
+  }
+
+  if (!API_KEY) {
+    throw new Error("Missing VITE_API_KEY. Add a Pollinations publishable key (pk_) to your .env file.");
+  }
+
+  if (!API_KEY.startsWith('pk_')) {
+    throw new Error("VITE_API_KEY must be a Pollinations publishable key (pk_). Never expose a secret key (sk_) in a browser app.");
   }
 
   try {
