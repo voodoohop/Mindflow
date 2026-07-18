@@ -36,17 +36,28 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({ notes }) => {
     setQuery("");
     setIsLoading(true);
 
-    const answer = await askNotesRAG(userMsg.content, notes);
+    try {
+      const answer = await askNotesRAG(userMsg.content, notes);
 
-    const aiMsg: Message = {
-      id: (Date.now() + 1).toString(),
-      role: 'assistant',
-      content: answer,
-      timestamp: Date.now()
-    };
+      const aiMsg: Message = {
+        id: (Date.now() + 1).toString(),
+        role: 'assistant',
+        content: answer,
+        timestamp: Date.now()
+      };
 
-    setMessages(prev => [...prev, aiMsg]);
-    setIsLoading(false);
+      setMessages(prev => [...prev, aiMsg]);
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : "Sorry, I couldn't generate a response.";
+      setMessages(prev => [...prev, {
+        id: (Date.now() + 1).toString(),
+        role: 'assistant',
+        content: errorMessage,
+        timestamp: Date.now()
+      }]);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (

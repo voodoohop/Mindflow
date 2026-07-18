@@ -74,8 +74,8 @@ export const NoteInput: React.FC<NoteInputProps> = ({ onSave, isOpen, onClose, i
           onSave(finalTitle, content, 'formatted', mergedTags, rawText);
           resetForm();
           onClose();
-        } catch (e) {
-          alert("Failed to generate magic format. Please try again.");
+        } catch (error) {
+          alert(error instanceof Error ? error.message : "Failed to generate magic format. Please try again.");
         } finally {
           setIsProcessing(false);
         }
@@ -98,8 +98,8 @@ export const NoteInput: React.FC<NoteInputProps> = ({ onSave, isOpen, onClose, i
             onSave(finalTitle, content, 'summary', mergedTags, rawText);
             resetForm();
             onClose();
-        } catch (e) {
-            alert("Failed to generate summary. Please try again.");
+        } catch (error) {
+            alert(error instanceof Error ? error.message : "Failed to generate summary. Please try again.");
         } finally {
             setIsProcessing(false);
         }
@@ -112,8 +112,8 @@ export const NoteInput: React.FC<NoteInputProps> = ({ onSave, isOpen, onClose, i
     try {
       const rewritten = await rewriteTone(text, newTone);
       setText(rewritten);
-    } catch (e) {
-      // handle error
+    } catch (error) {
+      alert(error instanceof Error ? error.message : "Failed to rewrite the note. Please try again.");
     } finally {
       setIsProcessing(false);
     }
